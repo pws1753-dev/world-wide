@@ -16,7 +16,6 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  transpilePackages: ["dotted-map"],
   images: {
     unoptimized: true,
     remotePatterns: [

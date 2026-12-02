@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { siteData } from "@/data/siteData";
@@ -15,35 +14,26 @@ export function HeroSection() {
   const { t } = useLanguage();
   const { settings } = useSiteSettings();
 
-  const heroDesktopImage = settings.hero.desktop_banners[0] || heroDesktopDefault;
-  const heroMobileImage = settings.hero.mobile_banners[0] || heroMobileDefault;
+  const heroDesktopImage = getWpMedia(settings.hero.desktop_banners[0]) || heroDesktopDefault;
+  const heroMobileImage = getWpMedia(settings.hero.mobile_banners[0]) || heroMobileDefault;
 
   return (
     <div className="relative w-full bg-white pt-20">
       {/* Main Hero Banner with Responsive Mobile & Desktop Banners */}
       <section className="relative w-full min-h-[590px] overflow-hidden sm:h-[calc(100svh-5rem)] sm:min-h-[600px] sm:max-h-[760px]">
-        {/* Desktop Background Image (Hidden on Mobile) */}
-        <div className="absolute inset-0 z-0 hidden sm:block">
-          <Image
-            src={heroDesktopImage}
-            alt="Worldwide Supply 28 SL premium lifestyle banner desktop"
-            fill
-            priority
-            sizes="(min-width: 640px) 100vw, 0vw"
-            className="object-cover object-[center_58%] filter saturate-105"
-          />
-        </div>
-
-        {/* Mobile Background Image (Visible ONLY on Mobile Screens) */}
-        <div className="absolute inset-0 z-0 block sm:hidden">
-          <Image
-            src={heroMobileImage}
-            alt="Worldwide Supply 28 SL premium collection banner mobile"
-            fill
-            priority
-            sizes="(max-width: 639px) 100vw, 0vw"
-            className="object-cover object-center filter saturate-105"
-          />
+        {/* Single responsive <picture> so mobile only downloads the mobile banner and desktop only downloads the desktop banner */}
+        <div className="absolute inset-0 z-0">
+          <picture>
+            <source media="(min-width: 640px)" srcSet={heroDesktopImage} />
+            <img
+              src={heroMobileImage}
+              alt="Worldwide Supply 28 SL premium luxury wholesale banner"
+              fetchPriority="high"
+              loading="eager"
+              decoding="sync"
+              className="h-full w-full object-cover object-center sm:object-[center_58%] filter saturate-105"
+            />
+          </picture>
         </div>
 
         <div

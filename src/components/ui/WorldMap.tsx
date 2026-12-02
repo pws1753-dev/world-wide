@@ -1,8 +1,6 @@
 "use client";
 
-import React, { useRef, useMemo } from "react";
-import DottedMap from "dotted-map";
-import Image from "next/image";
+import React, { useRef } from "react";
 
 interface MapProps {
   dots?: Array<{
@@ -20,21 +18,9 @@ export function WorldMap({
 }: MapProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const isDark = theme === "dark";
-
-  // Generate dotted map SVG safely inside useMemo
-  const svgMap = useMemo(() => {
-    try {
-      const map = new DottedMap({ height: 100, grid: "diagonal" });
-      return map.getSVG({
-        radius: 0.22,
-        color: isDark ? "#FFFFFF35" : "#07132125",
-        shape: "circle",
-        backgroundColor: isDark ? "#071321" : "#FFFFFF",
-      });
-    } catch {
-      return "";
-    }
-  }, [isDark]);
+  const mapSrc = isDark
+    ? "/images/maps/world-map-dark.webp"
+    : "/images/maps/world-map-light.webp";
 
   const projectPoint = (lat: number, lng: number) => {
     const x = (lng + 180) * (800 / 360);
@@ -53,19 +39,17 @@ export function WorldMap({
 
   return (
     <div className={`w-full h-full min-h-[380px] lg:min-h-[460px] rounded-3xl relative overflow-hidden font-sans border ${isDark ? 'border-white/15 bg-[#071321]' : 'border-slate-200 bg-white'} shadow-sm flex items-center justify-center`}>
-      {/* Map SVG background */}
-      {svgMap ? (
-        <Image
-          src={`data:image/svg+xml;utf8,${encodeURIComponent(svgMap)}`}
-          className="h-full w-full [mask-image:linear-gradient(to_bottom,transparent,white_10%,white_90%,transparent)] pointer-events-none select-none object-cover"
-          alt="Worldwide Supply 28 SL Global Trade Routes"
-          height={400}
-          width={800}
-          draggable={false}
-        />
-      ) : (
-        <div className="w-full h-full bg-slate-50" />
-      )}
+      {/* Pre-rendered dotted map WebP background */}
+      <img
+        src={mapSrc}
+        className="h-full w-full [mask-image:linear-gradient(to_bottom,transparent,white_10%,white_90%,transparent)] pointer-events-none select-none object-cover"
+        alt="Worldwide Supply 28 SL Global Trade Routes"
+        height={400}
+        width={800}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+      />
 
       <svg
         ref={svgRef}

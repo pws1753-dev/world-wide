@@ -1,28 +1,52 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max <= 0 ? 0 : (window.scrollY / max) * 100);
+    let rafId = 0;
+    let maxScroll = 0;
+
+    const recalc = () => {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     };
 
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    const update = () => {
+      rafId = 0;
+      if (maxScroll <= 0) recalc();
+      const ratio = maxScroll <= 0 ? 0 : Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${ratio})`;
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+
+    const onResize = () => {
+      maxScroll = 0;
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
     return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
   return (
-    <div className="fixed inset-x-0 top-0 z-[70] h-1 bg-transparent" aria-hidden="true">
-      <div className="h-full bg-[#C6A128]" style={{ width: `${progress}%` }} />
+    <div className="fixed inset-x-0 top-0 z-[70] h-1 bg-transparent pointer-events-none" aria-hidden="true">
+      <div
+        ref={barRef}
+        className="h-full w-full origin-left bg-[#C6A128] will-change-transform"
+        style={{ transform: "scaleX(0)" }}
+      />
     </div>
   );
 }

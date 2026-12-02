@@ -25,10 +25,19 @@ export function Header() {
   const currentLanguage = languages.find((item) => item.code === language) || languages[0];
 
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 20);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      setScrolled(window.scrollY > 20);
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   // Close dropdown when clicking outside
@@ -67,7 +76,7 @@ export function Header() {
             alt="Worldwide Supply 28 SL Logo"
             width={240}
             height={100}
-            priority
+            loading="eager"
             className="h-16 sm:h-20 w-auto object-contain transition-transform group-hover:scale-105"
           />
         </Link>

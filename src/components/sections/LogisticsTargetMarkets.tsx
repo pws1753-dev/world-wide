@@ -2,24 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { useLanguage } from "@/context/LanguageContext";
 import { siteData } from "@/data/siteData";
 import { Truck, Ship, Plane, Globe, ArrowRight, Sparkles } from "lucide-react";
 import { getWpMedia } from "@/lib/wp-media";
-
-// Dynamic import with SSR disabled for Vercel deployment compatibility
-const WorldMap = dynamic(
-  () => import("@/components/ui/WorldMap").then((mod) => mod.WorldMap),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="w-full h-full min-h-[380px] rounded-3xl bg-slate-100 flex items-center justify-center text-slate-400 text-xs font-semibold">
-        Loading interactive map...
-      </div>
-    )
-  }
-);
+import { WorldMap } from "@/components/ui/WorldMap";
 
 export function LogisticsTargetMarkets({ compact = false }: { compact?: boolean }) {
   const { t } = useLanguage();

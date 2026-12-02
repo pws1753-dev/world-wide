@@ -1,8 +1,5 @@
 "use client";
 
-import DottedMap from "dotted-map";
-import Image from "next/image";
-
 type MapPoint = {
   lat: number;
   lng: number;
@@ -20,14 +17,6 @@ type WorldMapProps = {
   className?: string;
 };
 
-const map = new DottedMap({ height: 100, grid: "diagonal" });
-const svgMap = map.getSVG({
-  radius: 0.22,
-  color: "#123A5A40",
-  shape: "circle",
-  backgroundColor: "transparent",
-});
-
 function projectPoint(lat: number, lng: number) {
   const x = (lng + 180) * (800 / 360);
   const y = (90 - lat) * (400 / 180);
@@ -44,12 +33,14 @@ function createCurvedPath(start: { x: number; y: number }, end: { x: number; y: 
 export function WorldMap({ dots = [], lineColor = "#207B68", className = "" }: WorldMapProps) {
   return (
     <div className={`relative aspect-[2/1] w-full overflow-hidden rounded-lg bg-white ${className}`}>
-      <Image
-        src={`data:image/svg+xml;utf8,${encodeURIComponent(svgMap)}`}
+      <img
+        src="/images/maps/world-map-network.webp"
         className="pointer-events-none h-full w-full select-none opacity-70 [mask-image:linear-gradient(to_bottom,transparent,white_10%,white_90%,transparent)]"
         alt="World distribution map"
         width={1056}
         height={528}
+        loading="lazy"
+        decoding="async"
         draggable={false}
       />
       <svg viewBox="0 0 800 400" className="pointer-events-none absolute inset-0 h-full w-full select-none" aria-hidden="true">

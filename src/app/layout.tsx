@@ -15,11 +15,14 @@ import "./globals.css";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -64,6 +67,22 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/banner-img/worldwide-supply-28-sl/desktop/worldwide-supply-28-sl-luxury-showcase-banner-desktop-04.webp"
+          media="(min-width: 640px)"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/banner-img/worldwide-supply-28-sl/mobile/worldwide-supply-28-sl-luxury-showcase-banner-mobile-04.webp"
+          media="(max-width: 639px)"
+          fetchPriority="high"
+        />
+      </head>
       <body className="min-h-full bg-white text-[#0B192C]">
         <script
           type="application/ld+json"

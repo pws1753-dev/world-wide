@@ -23,14 +23,14 @@ const SUPPORT_WHATSAPP_SECONDARY =
   "+34 614655587";
 
 const HERO_DESKTOP_BANNERS = [
-  "/banner-img/worldwide-supply-28-sl/desktop/worldwide-supply-28-sl-luxury-showcase-banner-desktop-04.png",
+  "/banner-img/worldwide-supply-28-sl/desktop/worldwide-supply-28-sl-luxury-showcase-banner-desktop-04.webp",
   "/banner-img/worldwide-supply-28-sl/desktop/worldwide-supply-28-sl-premium-lifestyle-banner-desktop-02.png",
   "/banner-img/worldwide-supply-28-sl/desktop/worldwide-supply-28-sl-luxury-products-banner-desktop-01.png",
   "/banner-img/worldwide-supply-28-sl/desktop/worldwide-supply-28-sl-wholesale-banner-desktop-03.png",
 ];
 
 const HERO_MOBILE_BANNERS = [
-  "/banner-img/worldwide-supply-28-sl/mobile/worldwide-supply-28-sl-luxury-showcase-banner-mobile-04.png",
+  "/banner-img/worldwide-supply-28-sl/mobile/worldwide-supply-28-sl-luxury-showcase-banner-mobile-04.webp",
   "/banner-img/worldwide-supply-28-sl/mobile/worldwide-supply-28-sl-premium-collection-banner-mobile-02.png",
   "/banner-img/worldwide-supply-28-sl/mobile/worldwide-supply-28-sl-luxury-products-banner-mobile-01.png",
   "/banner-img/worldwide-supply-28-sl/mobile/worldwide-supply-28-sl-wholesale-lifestyle-banner-mobile-03.png",
@@ -269,7 +269,7 @@ export function normalizeProductSectors(
       name: bilingual(sector.name, { en: "", es: "" }),
       badge: bilingual(sector.badge, { en: "", es: "" }),
       description: bilingual(sector.description, { en: "", es: "" }),
-      image: String(sector.image),
+      image: getWpMedia(String(sector.image)),
       link: sector.link || "/contact",
       order: Number(sector.order ?? (index + 1) * 10),
     }))

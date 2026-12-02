@@ -133,7 +133,22 @@ export function SiteSettingsProvider({
   };
 
   useEffect(() => {
-    fetchSettings();
+    // Defer live WordPress settings refresh until after initial paint & hydration
+    // so it does not compete with LCP or appear on the critical network path.
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === "function") {
+      const id = w.requestIdleCallback(() => {
+        fetchSettings();
+      }, { timeout: 3000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => {
+      fetchSettings();
+    }, 2000);
+    return () => window.clearTimeout(timer);
   }, []);
 
   return (
