@@ -55,7 +55,7 @@ export function CategoryGrid({ compact = false }: { compact?: boolean }) {
               {/* Full Bright Background Image - No Heavy Dark Shadows */}
               <div className="absolute inset-0 z-0">
                 <Image
-                  src={cat.image}
+                  src={cat.id.includes("travel-sets") ? "/images/categories/travel-sets-airport-kit.webp" : cat.image}
                   alt={cat.name.en}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
