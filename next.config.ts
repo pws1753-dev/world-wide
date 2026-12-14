@@ -11,7 +11,7 @@ const WP_HOSTNAME = (() => {
 })();
 
 const nextConfig: NextConfig = {
-  output: "export",
+  ...(process.env.STATIC_EXPORT === "1" ? { output: "export" as const } : {}),
   trailingSlash: true,
   typescript: {
     ignoreBuildErrors: true,

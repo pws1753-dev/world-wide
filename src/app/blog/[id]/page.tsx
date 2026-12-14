@@ -11,6 +11,9 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
+  // The Node.js deployment renders and caches articles on demand.
+  if (process.env.STATIC_EXPORT !== "1") return [];
+
   // `output: export` rejects an empty param list outright ("missing
   // generateStaticParams()"), so a single slow response from WordPress used to
   // take the whole build down with a misleading error. Retry a few times to ride

@@ -18,6 +18,12 @@ npm run type-check
 npm run build
 ```
 
+Hostinger's Node.js deployment uses `npm run build` for `.next/` and `npm start`
+to serve it. Blog article routes fetch WordPress on demand.
+
+For the manual static upload workflow, set `STATIC_EXPORT=1` before running
+the build to generate `out/`. That mode requires WordPress at build time.
+
 ## Pages
 
 - Home
