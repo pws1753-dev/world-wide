@@ -55,8 +55,9 @@ export function CategoryGrid({ compact = false }: { compact?: boolean }) {
               {/* Full Bright Background Image - No Heavy Dark Shadows */}
               <div className="absolute inset-0 z-0">
                 <Image
-                  // Keep the travel card on its bundled image if the CMS asset is unavailable.
-                  src={cat.id.includes("travel-sets") ? "/images/categories/travel-sets-airport-kit.webp" : cat.image}
+                  // Version the bundled fallback because Hostinger serves images with
+                  // a one-year immutable cache and an earlier response was corrupted.
+                  src={cat.id.includes("travel-sets") ? "/images/categories/travel-sets-airport-kit.webp?v=20261214-2" : cat.image}
                   alt={cat.name.en}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
