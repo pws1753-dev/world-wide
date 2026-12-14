@@ -55,6 +55,7 @@ export function CategoryGrid({ compact = false }: { compact?: boolean }) {
               {/* Full Bright Background Image - No Heavy Dark Shadows */}
               <div className="absolute inset-0 z-0">
                 <Image
+                  // Keep the travel card on its bundled image if the CMS asset is unavailable.
                   src={cat.id.includes("travel-sets") ? "/images/categories/travel-sets-airport-kit.webp" : cat.image}
                   alt={cat.name.en}
                   fill
